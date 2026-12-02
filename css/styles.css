@@ -211,6 +211,8 @@ h3 { letter-spacing: -0.02em; line-height: 1.25; }
   margin: 1.4rem 0 1.1rem;
 }
 
+.actions:has(.store-offer) { align-items: flex-end; }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -235,6 +237,38 @@ h3 { letter-spacing: -0.02em; line-height: 1.25; }
   display: block;
   height: 48px;
   width: calc(48px * 119.66407 / 40);
+}
+
+/* Caption sits above each App Store link. 0.75rem keeps Apple's badge clear space. */
+.store-offer {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.download .store-offer {
+  align-items: center;
+  text-align: center;
+}
+
+.android-caption {
+  display: block;
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted-dark);
+}
+
+.page-doc .android-caption,
+.band-light .android-caption { color: var(--muted); }
+
+p .android-caption {
+  margin: 0.45rem 0 0.35rem;
+  text-align: left;
 }
 
 .btn-ghost {
@@ -1005,6 +1039,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.25; }
 @media print {
   .site-header, .site-footer, .skip-link, .actions, .music-toggle { display: none !important; }
   body, .page-doc, .band-light { background: #fff; color: #000; }
+  .android-caption { color: #000; }
   .prose, .faq article, .form-card, .card, .plan { box-shadow: none; }
   a { color: #000; }
 }

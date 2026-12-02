@@ -5,6 +5,16 @@ const APP_STORE_URL = "https://apps.apple.com/app/id6818383304";
   var links = document.querySelectorAll("[data-app-store]");
   var note = document.querySelector("[data-store-note]");
 
+  /* Text links have no badge caption in the markup. Badges already include one. */
+  for (var k = 0; k < links.length; k++) {
+    var parent = links[k].parentNode;
+    if (!parent || (parent.classList && parent.classList.contains("store-offer"))) continue;
+    var caption = document.createElement("span");
+    caption.className = "android-caption";
+    caption.textContent = "Android compatible app in development";
+    parent.insertBefore(caption, links[k]);
+  }
+
   if (!APP_STORE_URL) {
     for (var j = 0; j < links.length; j++) {
       links[j].setAttribute("aria-disabled", "true");
