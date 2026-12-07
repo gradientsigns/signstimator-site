@@ -1,0 +1,233 @@
+/* How it works v2 — drop-in CSS for signstimator-site
+   Load after css/styles.css.
+   Place the matching HTML section in index.html immediately after
+   #calculators and before #channel-letters.
+
+   Heading, lead, steps, and the Edit note share one centered axis at
+   every width (flex column + margin-inline: auto — no magic offsets).
+   Icon circles use the app accent #0AABB4 / #06746F.
+*/
+
+.how-it-works {
+  --how-accent: #0aabb4;
+  --how-accent-ink: #06746f;
+  background:
+    radial-gradient(800px 240px at 50% 0%, rgba(10, 171, 180, 0.08), transparent 70%),
+    var(--mist);
+  padding-top: 3rem;
+  padding-bottom: 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.how-it-works .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.how-it-works h2 {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.how-it-works .section-lead {
+  margin-inline: auto;
+  margin-bottom: 2rem;
+  text-align: center;
+  max-width: 36rem;
+}
+
+.how-flow {
+  --how-icon: 80px;
+  --how-gutter: 48px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr var(--how-gutter) 1fr var(--how-gutter) 1fr var(--how-gutter) 1fr;
+  align-items: start;
+  justify-items: center;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.how-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--how-accent-ink);
+  line-height: 1;
+}
+
+.how-icon-wrap {
+  position: relative;
+  width: var(--how-icon);
+  height: var(--how-icon);
+  flex: 0 0 var(--how-icon);
+}
+
+.how-icon {
+  width: var(--how-icon);
+  height: var(--how-icon);
+  border-radius: 50%;
+  background: var(--how-accent);
+  box-shadow: 0 0 0 3px rgba(6, 116, 111, 0.22);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-icon svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+  fill: currentColor;
+}
+
+/* Pencil badge on Estimate: Edit takes you back to this step.
+   Absolute is only used to pin the badge to the circle, not to
+   center the section. */
+.how-edit-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--how-accent-ink);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--mist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-edit-badge svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  fill: currentColor;
+}
+
+.how-step h3 {
+  margin: 0.85rem 0 0.3rem;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.how-step p {
+  margin: 0;
+  max-width: 16rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+/* Step numbers are kickers, not body copy. Keep them out of the
+   paragraph color so they stay with the arrows. */
+.how-step p.how-kicker {
+  max-width: none;
+  color: var(--how-accent-ink);
+}
+
+/* Arrows sit in the gutters and are centered on the icon row
+   (below the kicker), so they line up with the circle centers. */
+.how-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(0.75rem + 0.55rem);
+  height: var(--how-icon);
+  color: var(--how-accent-ink);
+  width: 100%;
+}
+
+.how-arrow svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+  fill: currentColor;
+}
+
+.how-arrow .how-chevron-down { display: none; }
+
+.how-edit-note {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin: 1.35rem auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.how-edit-note p { margin: 0; }
+
+.how-edit-note strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@media (max-width: 799px) {
+  .how-flow {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 0;
+  }
+
+  .how-step p { max-width: 20rem; }
+
+  .how-arrow {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+    height: 32px;
+  }
+
+  .how-arrow .how-chevron-right { display: none; }
+  .how-arrow .how-chevron-down { display: block; }
+
+  .how-edit-note { margin-top: 1.25rem; }
+}
+
+/* v3a — deeper soft teal-grey band, distinct from Calculators (#f3f6f7).
+   Text colors meet WCAG AA on this background.
+   Hex: band #C8D7DB, text #102027, muted #3A5258, kicker/arrows #056056,
+   icon circles #0AABB4, badge #06746F. */
+.how-it-works {
+  --how-band: #c8d7db;
+  --how-accent: #0aabb4;
+  --how-accent-ink: #056056;
+  background:
+    radial-gradient(800px 240px at 50% 0%, rgba(10, 171, 180, 0.16), transparent 70%),
+    #c8d7db;
+  color: #102027;
+}
+.how-it-works .section-lead,
+.how-it-works .how-step p:not(.how-kicker),
+.how-it-works .how-edit-note {
+  color: #3a5258;
+}
+.how-it-works h2,
+.how-it-works .how-step h3,
+.how-it-works .how-edit-note strong {
+  color: #102027;
+}
+.how-kicker,
+.how-arrow {
+  color: #056056;
+}
+.how-edit-badge {
+  background: #06746f;
+  box-shadow: 0 0 0 3px #c8d7db;
+}
