@@ -781,6 +781,57 @@ p .android-caption {
   align-items: center;
 }
 
+/* Starter profile offer, inside the light "Your Prices and Other Profiles" band. */
+.starter-profile {
+  margin-top: 0.2rem;
+  background: var(--paper);
+  border: 1px solid var(--teal);
+  border-radius: 18px;
+  padding: 1.15rem 1.15rem 1.2rem;
+  box-shadow: 0 16px 40px rgba(10, 171, 180, 0.12);
+}
+
+.starter-profile h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+}
+
+.starter-profile p {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+.starter-profile .btn {
+  margin: 0.15rem 0 1rem;
+}
+
+.starter-profile .starter-disclaimer {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+
+/* .band-light a would otherwise paint this cyan button in teal ink. */
+.band-light .starter-profile .btn-solid,
+.band-light .starter-profile .btn-solid:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .starter-profile {
+    background: Canvas;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+
+  .starter-profile .btn-solid {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
 .sample-paper {
   width: min(100%, 8.5in);
   margin-inline: auto;
@@ -1045,6 +1096,7 @@ p .android-caption {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 2rem;
   }
+  .split.split-top { align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1056,7 +1108,7 @@ p .android-caption {
   .site-header, .site-footer, .skip-link, .actions, .music-toggle { display: none !important; }
   body, .page-doc, .band-light { background: #fff; color: #000; }
   .android-caption { color: #000; }
-  .prose, .faq article, .form-card, .card, .plan { box-shadow: none; }
+  .prose, .faq article, .form-card, .card, .plan, .starter-profile { box-shadow: none; }
   a { color: #000; }
 }
 
