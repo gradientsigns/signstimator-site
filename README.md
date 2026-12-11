@@ -25,7 +25,7 @@ Do **not** add a `CNAME` file yet. `signstimator.com` is still attached to the p
 
 ## App Store link
 
-`js/site.js` sets `APP_STORE_URL` to the Signstimator 1.0 listing, `https://apps.apple.com/app/id6818383304`. Every `[data-app-store]` link uses that constant and opens in a new tab.
+`js/site.js` sets `APP_STORE_URL` to the Signstimator App Store listing, `https://apps.apple.com/app/id6818383304`. Every `[data-app-store]` link uses that constant and opens in a new tab.
 
 The download image is Apple’s official “Download on the App Store” badge (`assets/app-store-badge.svg`), unmodified. It is the white badge because the page background is dark. On screen it is 48px tall, with at least one-quarter of that height kept clear around it.
 

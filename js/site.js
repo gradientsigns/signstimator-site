@@ -1,4 +1,4 @@
-/* The live Signstimator 1.0 listing. Download links read this constant. */
+/* The live Signstimator App Store listing. Download links read this constant. */
 const APP_STORE_URL = "https://apps.apple.com/app/id6818383304";
 
 (function () {
