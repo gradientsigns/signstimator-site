@@ -29,6 +29,10 @@ Do **not** add a `CNAME` file yet. `signstimator.com` is still attached to the p
 
 The download image is Apple’s official “Download on the App Store” badge (`assets/app-store-badge.svg`), unmodified. It is the white badge because the page background is dark. On screen it is 48px tall, with at least one-quarter of that height kept clear around it.
 
+## Starter price profile
+
+`downloads/signstimator-starter-profile.json` is the free starter profile on the home page, in **Your Prices and Other Profiles**. The link uses the `download` attribute so the file saves as `Signstimator-Starter-Profile.json`. Do not reformat or edit that JSON; the site serves it byte-for-byte.
+
 ## Brand assets
 
 - `assets/logo.webp` and `assets/logo.jpg` — vinyl-roll mark, 640×640
