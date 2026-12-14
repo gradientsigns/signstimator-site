@@ -1,0 +1,138 @@
+/* Starter profile link and guide page. Loads after css/styles.css. */
+
+/* The small link under the hero pills and under the Settings copy. */
+.starter-link {
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.starter-link a {
+  display: inline;
+  padding: 0.6rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.starter-link a::after { content: "\00a0\2192"; }
+.hero .starter-link a { color: var(--cyan); }
+.hero .starter-link a:hover { color: #7aebef; }
+.band-light .starter-link { margin-top: 0; }
+
+/* Guide page */
+.guide-hero .hero-grid { padding: 2.5rem 0 3rem; gap: 1.2rem; }
+.guide-hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 18ch; }
+.guide-hero .btn-solid { margin-top: 0.4rem; }
+.guide-hero .file-note { color: var(--muted-dark); font-size: 0.9rem; margin: 0.8rem 0 0; }
+.guide-hero .back-link { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
+
+.guide-wrap { max-width: 52rem; }
+.guide-wrap h2 { margin-top: 0; }
+.guide-wrap > .section-lead { max-width: none; }
+
+.guide-note {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.4rem;
+}
+.guide-note p { margin: 0; }
+.guide-note p + p { margin-top: 0.5rem; }
+.guide-note.warn-note { border-left-color: var(--warning); }
+
+.guide-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.guide-steps > li {
+  min-width: 0;
+  counter-increment: step;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.05rem 1rem 3.7rem;
+  box-shadow: var(--shadow);
+}
+
+.guide-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1rem;
+  top: 0.95rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.guide-steps h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.guide-steps p { margin: 0 0 0.4rem; }
+.guide-steps p:last-child { margin-bottom: 0; }
+.guide-steps ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+.guide-wrap kbd, .guide-wrap .ui {
+  font-weight: 700;
+  color: var(--ink-2);
+  background: #e6f4f5;
+  border-radius: 6px;
+  padding: 0.05em 0.4em;
+  font-family: inherit;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.choice-list { display: grid; gap: 0.6rem; margin: 0.5rem 0 0.2rem; }
+.choice-list div {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+}
+.choice-list strong { display: block; }
+
+.code-block {
+  background: var(--ink);
+  color: #d7e7ea;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin: 0.6rem 0 0.9rem;
+  overflow-x: auto;
+  font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+.code-block .hl { color: var(--cyan); font-weight: 700; }
+.code-block .dim { color: #7f979d; }
+
+.sections-list {
+  columns: 2;
+  column-gap: 2rem;
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.2rem;
+}
+.sections-list li { break-inside: avoid; margin: 0.2rem 0; }
+
+.guide-figure { display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0 0; }
+.guide-figure figcaption { text-align: center; color: var(--muted); max-width: 34rem; margin-top: 0.6rem; }
+
+.guide-wrap .btn-solid { color: var(--ink); }
+.guide-wrap .btn-solid:hover { color: var(--ink); }
+.guide-section { margin: 2.4rem 0 0; }
+.guide-section:first-child { margin-top: 0; }
+
+@media (max-width: 560px) {
+  .sections-list { columns: 1; }
+  .guide-steps > li { padding-left: 3.4rem; }
+}
