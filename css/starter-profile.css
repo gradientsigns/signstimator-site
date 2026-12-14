@@ -162,3 +162,18 @@
   .guide-hero .vscode-preview { margin-top: 0; }
   .guide-hero .vscode-preview picture { max-width: 24rem; }
 }
+
+/* Home hero: on wide screens, drop the starter profile link to the bottom
+   of the copy column so it lines up with the phone caption. */
+@media (min-width: 980px) {
+  .hero-grid > div:first-child {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-grid > div:first-child > .starter-link {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+}
