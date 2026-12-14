@@ -19,54 +19,57 @@
 .hero .starter-link a:hover { color: #7aebef; }
 .band-light .starter-link { margin-top: 0; }
 
-/* Guide page */
-.guide-hero .hero-grid { padding: 2.5rem 0 3rem; gap: 1.2rem; }
-.guide-hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 18ch; }
-.guide-hero .btn-solid { margin-top: 0.4rem; }
-.guide-hero .file-note { color: var(--muted-dark); font-size: 0.9rem; margin: 0.8rem 0 0; }
+/* Guide page. Uses the home page's hero, band, wrap, h1/h2 and button
+   styles from css/styles.css. Only page-specific pieces are styled here. */
+
+/* Hero: same grid, padding and heading sizes as the home hero.
+   Page-specific bits: the back link, the file note, the VS Code preview. */
+.guide-hero .file-note { color: var(--muted-dark); font-size: 0.92rem; margin: 0; }
 .guide-hero .back-link { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
 
-.guide-wrap { max-width: 52rem; }
-.guide-wrap h2 { margin-top: 0; }
-.guide-wrap > .section-lead { max-width: none; }
-
+/* Info / warning boxes: same white rounded card as the home calculator cards,
+   with a colored left edge. */
 .guide-note {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-left: 5px solid var(--teal);
-  border-radius: 14px;
-  padding: 0.9rem 1.1rem;
-  margin: 0 0 1.4rem;
+  border-radius: 18px;
+  padding: 1.1rem 1.15rem 1.15rem;
+  box-shadow: var(--shadow);
+  margin: 0 0 0.9rem;
 }
+.guide-note:last-child { margin-bottom: 0; }
 .guide-note p { margin: 0; }
 .guide-note p + p { margin-top: 0.5rem; }
 .guide-note.warn-note { border-left-color: var(--warning); }
 
+/* Numbered steps: each step is a home-style card. */
 .guide-steps {
   list-style: none;
   counter-reset: step;
-  margin: 0 0 1.4rem;
+  margin: 0 0 0.9rem;
   padding: 0;
   display: grid;
-  gap: 0.8rem;
+  gap: 0.9rem;
 }
+.guide-steps:last-child { margin-bottom: 0; }
 
 .guide-steps > li {
   min-width: 0;
   counter-increment: step;
   position: relative;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1rem 1.05rem 1rem 3.7rem;
+  border-radius: 18px;
+  padding: 1.1rem 1.15rem 1.15rem 4rem;
   box-shadow: var(--shadow);
 }
 
 .guide-steps > li::before {
   content: counter(step);
   position: absolute;
-  left: 1rem;
-  top: 0.95rem;
+  left: 1.15rem;
+  top: 1.05rem;
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
@@ -77,12 +80,16 @@
   place-items: center;
 }
 
-.guide-steps h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.guide-steps h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
 .guide-steps p { margin: 0 0 0.4rem; }
 .guide-steps p:last-child { margin-bottom: 0; }
 .guide-steps ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 
-.guide-wrap kbd, .guide-wrap .ui {
+.guide-note + .guide-steps,
+.pair-figure + .guide-steps,
+.guide-steps + .guide-note { margin-top: 1.6rem; }
+
+.band-light .ui {
   font-weight: 700;
   color: var(--ink-2);
   background: #e6f4f5;
@@ -116,28 +123,14 @@
 .code-block .hl { color: var(--cyan); font-weight: 700; }
 .code-block .dim { color: #7f979d; }
 
-.sections-list {
-  columns: 2;
-  column-gap: 2rem;
-  margin: 0.4rem 0 1rem;
-  padding-left: 1.2rem;
-}
-.sections-list li { break-inside: avoid; margin: 0.2rem 0; }
-
-.guide-figure { display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0 0; }
-.guide-figure figcaption { text-align: center; color: var(--muted); max-width: 34rem; margin-top: 0.6rem; }
-
-.guide-wrap .btn-solid { color: var(--ink); }
-.guide-wrap .btn-solid:hover { color: var(--ink); }
-.guide-section { margin: 2.4rem 0 0; }
-.guide-section:first-child { margin-top: 0; }
+.guide-figure { margin: 0.5rem 0 0; }
 
 @media (max-width: 560px) {
-  .sections-list { columns: 1; }
-  .guide-steps > li { padding-left: 3.4rem; }
+  .guide-steps > li { padding-left: 3.6rem; }
 }
 
-/* VS Code preview of the starter profile file, in the guide hero. */
+/* VS Code preview of the starter profile file, in the guide hero
+   (right column, like the phones in the home hero). */
 .guide-hero .vscode-preview {
   margin: 1.6rem 0 0;
   display: flex;
@@ -159,17 +152,12 @@
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 28px rgba(32, 223, 230, 0.1);
 }
 .guide-hero .vscode-preview figcaption {
-  margin-top: 0.7rem;
+  margin-top: 1rem;
   color: var(--muted-dark);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   text-align: center;
 }
 @media (min-width: 980px) {
-  .guide-hero .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 2.5rem;
-  }
   .guide-hero .vscode-preview { margin-top: 0; }
   .guide-hero .vscode-preview picture { max-width: 24rem; }
 }
