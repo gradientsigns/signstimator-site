@@ -15,6 +15,7 @@
 }
 
 .starter-link a::after { content: "\00a0\2192"; }
+.hero .starter-link { margin-top: 3rem; }
 .hero .starter-link a { color: var(--cyan); }
 .hero .starter-link a:hover { color: #7aebef; }
 .band-light .starter-link { margin-top: 0; }
