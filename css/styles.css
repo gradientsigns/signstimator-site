@@ -1125,3 +1125,26 @@ p .android-caption {
   align-items: center;
   text-align: center;
 }
+
+/* Light or dark marketing visual in the Channel Letters section */
+.light-dark-visual {
+  display: block;
+  width: min(100%, 560px);
+  margin: 2rem auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(32, 223, 230, 0.14);
+}
+
+.light-dark-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 800px) {
+  .light-dark-visual {
+    width: min(100%, 600px);
+    margin-top: 2.25rem;
+  }
+}
